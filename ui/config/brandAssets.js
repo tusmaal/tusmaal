@@ -38,89 +38,27 @@ export const BRAND = {
     "Join Somalia's leading e-learning platform and learn from expert instructors through flexible online courses. Earn recognized certificates and gain practical skills that prepare you for the digital economy.",
 
   about: {
-    heroTitle: 'Who We Are',
-    whoWeAre: [
-      "Tusmaal is Somalia's Leading E-Learning Platform, dedicated to empowering individuals with practical, future-ready digital skills through high-quality online education.",
-      'We provide accessible, flexible, and industry-focused learning experiences that enable students, professionals, entrepreneurs, and aspiring freelancers to develop the knowledge, confidence, and skills needed to succeed in today\'s digital economy.',
-      'At Tusmaal, we believe education should create opportunities, transform lives, and prepare learners for a rapidly evolving world.',
-    ],
-    ourStory: {
-      title: 'Our Story',
-      paragraphs: [
-        'Tusmaal was founded with a simple yet powerful vision: to make quality digital education accessible to every Somali learner.',
-        "Recognizing the growing demand for practical skills in today's technology-driven world, Tusmaal was created to bridge the gap between traditional education and the real-world skills required for employment, entrepreneurship, and professional growth.",
-        'Guided by our slogan, "Where Knowledge Becomes Skills," we are committed to transforming knowledge into practical skills that create meaningful opportunities.',
-      ],
-    },
+    heroTitle: 'About TUSMAAL',
+    intro:
+      'TUSMAAL Institute waa madal xirfadeed oo isku xirta aqoonta, xirfadaha, cilmi-baarista, istaraatiijiyadda, tiknoolajiyadda iyo waxqabadka, si loo horumariyo shaqsiyaadka, xirfadlayaasha, ganacsiyada, hay\u2019adaha iyo bulshada.',
     vision:
-      'To become the leading digital learning platform in Somalia and a trusted center of excellence that empowers the next generation of innovators, professionals, and entrepreneurs across the Horn of Africa.',
+      'In TUSMAAL noqoto hay\u2019ad hormuud u ah aqoonta, horumarinta awoodda, cilmi-baarista, horumarinta hay\u2019adaha iyo hal-abuurka Soomaaliya iyo gobolka.',
     mission:
-      'To provide accessible, affordable, and practical digital education through innovative online learning experiences, equipping learners with industry-relevant skills that prepare them for careers, freelancing, entrepreneurship, and lifelong success.',
+      'Inaan bixino waxbarasho, tababarro, cilmi-baaris, la-talin, daabacaado, munaasabado iyo xalal wax-ku-ool ah oo kor u qaada aqoonta, xirfadda iyo waxqabadka.',
+    solutions: [
+      { icon: 'users', title: 'Customer Follow-Up System' },
+      { icon: 'heart', title: 'Patient Playbook' },
+      { icon: 'files', title: 'AI Office System' },
+      { icon: 'message', title: 'Talk Relief' },
+      { icon: 'award', title: 'Events' },
+    ],
     coreValues: [
-      {
-        icon: 'lightbulb',
-        title: 'Innovation',
-        desc: 'We embrace creativity, technology, and continuous improvement to deliver modern learning experiences.',
-      },
-      {
-        icon: 'star',
-        title: 'Excellence',
-        desc: 'We are committed to maintaining the highest standards in education, training, and learner success.',
-      },
-      {
-        icon: 'unlock',
-        title: 'Accessibility',
-        desc: 'We believe quality education should be available to everyone, everywhere.',
-      },
-      {
-        icon: 'shield',
-        title: 'Integrity',
-        desc: 'We build trust through honesty, transparency, and professionalism.',
-      },
-      {
-        icon: 'handshake',
-        title: 'Collaboration',
-        desc: 'We foster a supportive learning community where learners, instructors, and partners grow together.',
-      },
-      {
-        icon: 'library',
-        title: 'Lifelong Learning',
-        desc: 'We inspire continuous personal and professional development beyond the classroom.',
-      },
+      { icon: 'badge', title: 'Professionalism' },
+      { icon: 'shield', title: 'Integrity' },
+      { icon: 'lightbulb', title: 'Innovation' },
+      { icon: 'award', title: 'Excellence' },
+      { icon: 'library', title: 'Continuous Learning' },
     ],
-    whatWeOffer: [
-      'Professional Online Courses',
-      'Industry-Focused Digital Skills Training',
-      'Expert-Led Learning',
-      'Practical Projects & Assignments',
-      'Recognized Certificates',
-      'Career Development Support',
-      'Flexible Online Learning',
-    ],
-    whyChoose: {
-      title: 'Why Choose Tusmaal?',
-      paragraphs: [
-        'At Tusmaal, learning goes beyond theory. Our courses are designed to provide practical, hands-on experience that prepares learners for real opportunities in the digital economy.',
-        'Whether your goal is to build a successful career, start a business, become a freelancer, or enhance your professional skills, Tusmaal provides the knowledge, mentorship, and learning environment to help you succeed.',
-      ],
-    },
-    learningExperience: {
-      title: 'Our Learning Experience',
-      paragraphs: [
-        'We combine expert instruction, practical learning, interactive projects, and flexible online access to create an engaging educational experience that supports learners from enrollment to certification.',
-        'Our approach focuses on developing confidence, competence, and career-ready skills.',
-      ],
-    },
-    impact: {
-      title: 'Our Impact',
-      paragraphs: [
-        'Tusmaal is building a growing community of learners who are transforming their lives through education, innovation, and digital skills.',
-        'Every course we deliver contributes to our vision of developing a skilled generation ready to compete in the local and global digital economy.',
-      ],
-    },
-    teamTitle: 'The Vision Behind Tusmaal',
-    teamDesc:
-      "Meet the visionaries shaping Tusmaal's future and empowering the next generation through quality education, innovation, and future-ready skills.",
   },
 
   photos: {
@@ -128,7 +66,7 @@ export const BRAND = {
     study2: asset('photo-02.png'),
     study3: asset('photo-03.png'),
     study4: asset('photo-04.jpg'),
-    aboutHero: asset('close-up-woman-taking-notes2.jpg.jpeg'),
+    aboutHero: asset('photo-03.png'),
     aboutMission: asset('photo-02.png'),
     aboutStory: asset('photo-01.png'),
     aboutTeam: asset('ChatGPT Image Aug 12, 2025, 02_21_07 PM (1).png'),
