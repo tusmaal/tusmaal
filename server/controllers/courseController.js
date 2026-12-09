@@ -407,6 +407,7 @@ const getSections = asyncHandler(async (req, res) => {
                 'duration_minutes', l.duration_minutes, 'order_index', l.order_index,
                 'is_preview', l.is_preview, 'video_url', l.video_url,
                 'youtube_url', l.youtube_url, 'pdf_url', l.pdf_url,
+                'text_content', l.text_content,
                 'mux_upload_id', l.mux_upload_id, 'mux_asset_id', l.mux_asset_id,
                 'mux_playback_id', l.mux_playback_id, 'mux_status', l.mux_status,
                 'mux_duration_seconds', l.mux_duration_seconds, 'mux_error', l.mux_error
