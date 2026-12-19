@@ -8,6 +8,10 @@ import CourseCatalog from './pages/public/CourseCatalog.jsx'
 import CourseDetail from './pages/public/CourseDetail.jsx'
 import About from './pages/public/About.jsx'
 import Contact from './pages/public/Contact.jsx'
+import Services from './pages/public/Services.jsx'
+import ServiceDetail from './pages/public/ServiceDetail.jsx'
+import Projects from './pages/public/Projects.jsx'
+import News from './pages/public/News.jsx'
 import Login from './pages/public/Login.jsx'
 import Register from './pages/public/Register.jsx'
 import FAQ from './pages/public/FAQ.jsx'
@@ -77,6 +81,12 @@ export default function App() {
             <Route path="/courses" element={<CourseCatalog />} />
             <Route path="/courses/:slug" element={<CourseDetail />} />
             <Route path="/about" element={<About />} />
+            <Route path="/about/leadership" element={<Navigate to="/about#leadership" replace />} />
+            <Route path="/about/approach" element={<Navigate to="/about#approach" replace />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/news" element={<News />} />
             <Route path="/alumni" element={<Alumni />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/faq" element={<FAQ />} />

@@ -2,17 +2,38 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
-import { Sun, Moon, Menu, X, ChevronRight, Mail, Phone } from 'lucide-react'
+import { Sun, Moon, Menu, X, ChevronRight, ChevronDown, Mail, Phone } from 'lucide-react'
 import WhatsAppFloat from '../common/WhatsAppFloat.jsx'
 import BrandLogo from '../common/BrandLogo.jsx'
-import { BRAND, CONTACT } from '../../config/brandAssets'
+import { BRAND, CONTACT, SERVICES, ABOUT_NAV } from '../../config/brandAssets'
 import { WHATSAPP_HREF } from '../../utils/whatsapp'
+
+const LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About Us', children: ABOUT_NAV, allLabel: 'About Us' },
+  { to: '/services', label: 'Our Services', children: SERVICES, allLabel: 'All Services' },
+  { to: '/projects', label: 'Our Projects' },
+  { to: '/news', label: 'News & Insights' },
+  { to: '/contact', label: 'Contact Us' },
+]
+
+function isActivePath(pathname, to) {
+  if (to === '/') return pathname === '/'
+  return pathname === to || pathname.startsWith(`${to}/`)
+}
+
+function isActiveItem(location, item) {
+  if (item.hash) return location.pathname === '/about' && location.hash === `#${item.hash}`
+  return location.pathname === item.path
+}
 
 export function Navbar() {
   const { user } = useAuth()
   const { toggle, isDark } = useTheme()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [openMenu, setOpenMenu] = useState(null)
+  const [mobileMenu, setMobileMenu] = useState(null)
   const location = useLocation()
 
   useEffect(() => {
@@ -21,23 +42,23 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
-  useEffect(() => { setMobileOpen(false) }, [location.pathname])
+  useEffect(() => {
+    setMobileOpen(false)
+    setOpenMenu(null)
+    setMobileMenu(null)
+  }, [location.pathname, location.hash])
 
-  const links = [
-    { to: '/', label: 'Home' },
-    { to: '/about', label: 'About us' },
-    { to: '/courses', label: 'Courses' },
-    { to: '/alumni', label: 'Alumni' },
-    { to: '/verify', label: 'Verify Certificate' },
-    { to: '/faq', label: 'FAQ' },
-    { to: '/contact', label: 'Contacts' },
-  ]
   const isHome = location.pathname === '/'
   const dashPath = user ? `/${user.role}` : '/login'
   const overDark = !scrolled && (
     isHome ||
     location.pathname === '/about' ||
+    location.pathname.startsWith('/about/') ||
     location.pathname === '/courses' ||
+    location.pathname === '/services' ||
+    location.pathname.startsWith('/services/') ||
+    location.pathname === '/projects' ||
+    location.pathname === '/news' ||
     /^\/courses\/[^/]+$/.test(location.pathname)
   )
   const lightNav = !isDark && !scrolled && !overDark
@@ -60,11 +81,43 @@ export function Navbar() {
           </Link>
 
           <div className="pub-nav-links" style={{ display: 'flex' }}>
-            {links.map(l => (
-              <Link key={l.to} to={l.to}
-                className={`pub-nav-link${location.pathname === l.to ? ' active' : ''}`}>
-                {l.label}
-              </Link>
+            {LINKS.map(l => (
+              l.children ? (
+                <div
+                  key={l.to}
+                  className={`pub-nav-item${openMenu === l.to ? ' open' : ''}`}
+                  onMouseEnter={() => setOpenMenu(l.to)}
+                  onMouseLeave={() => setOpenMenu(null)}
+                >
+                  <Link
+                    to={l.to}
+                    className={`pub-nav-link pub-nav-link--menu${isActivePath(location.pathname, l.to) ? ' active' : ''}`}
+                    aria-expanded={openMenu === l.to}
+                    aria-haspopup="true"
+                    onFocus={() => setOpenMenu(l.to)}
+                  >
+                    {l.label} <ChevronDown size={14} />
+                  </Link>
+                  <div className="pub-nav-dropdown" role="menu">
+                    {l.children.map(item => (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        className={`pub-nav-dropdown-link${isActiveItem(location, item) ? ' active' : ''}`}
+                        role="menuitem"
+                      >
+                        <span>{item.shortLabel}</span>
+                        {item.featured && <span className="pub-nav-dropdown-badge">Primary</span>}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link key={l.to} to={l.to}
+                  className={`pub-nav-link${isActivePath(location.pathname, l.to) ? ' active' : ''}`}>
+                  {l.label}
+                </Link>
+              )
             ))}
           </div>
 
@@ -91,8 +144,31 @@ export function Navbar() {
 
       {mobileOpen && (
         <div className="pub-mobile-drawer">
-          {links.map(l => (
-            <Link key={l.to} to={l.to} className={`pub-nav-link${location.pathname === l.to ? ' active' : ''}`}>{l.label}</Link>
+          {LINKS.map(l => (
+            l.children ? (
+              <div key={l.to} className="pub-mobile-group">
+                <button
+                  type="button"
+                  className={`pub-nav-link pub-mobile-toggle${isActivePath(location.pathname, l.to) ? ' active' : ''}`}
+                  onClick={() => setMobileMenu(current => current === l.to ? null : l.to)}
+                  aria-expanded={mobileMenu === l.to}
+                >
+                  {l.label} <ChevronDown size={16} />
+                </button>
+                {mobileMenu === l.to && (
+                  <div className="pub-mobile-sub">
+                    <Link to={l.to} className={`pub-nav-link${location.pathname === l.to ? ' active' : ''}`}>{l.allLabel}</Link>
+                    {l.children.map(item => (
+                      <Link key={item.path} to={item.path} className={`pub-nav-link${isActiveItem(location, item) ? ' active' : ''}`}>
+                        {item.shortLabel}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link key={l.to} to={l.to} className={`pub-nav-link${isActivePath(location.pathname, l.to) ? ' active' : ''}`}>{l.label}</Link>
+            )
           ))}
           <div className="pub-mobile-drawer-divider" />
           {!user && (
@@ -124,7 +200,7 @@ export function Footer() {
 
           <div>
             <div className="pub-footer-col-title">Platform</div>
-            {[['/', 'Home'], ['/about', 'About us'], ['/courses', 'Browse Courses'], ['/alumni', 'Alumni'], ['/verify', 'Verify Certificate'], ['/faq', 'FAQ'], ['/contact', 'Contacts'], ['/login', 'Student Login']].map(([to, label]) => (
+            {[['/', 'Home'], ['/about', 'About us'], ['/courses', 'Browse Courses'], ['/alumni', 'Alumni'], ['/verify', 'Verify Certificate'], ['/faq', 'FAQ'], ['/contact', 'Contact Us'], ['/login', 'Student Login']].map(([to, label]) => (
               <Link key={to} to={to} className="pub-footer-link">{label}</Link>
             ))}
           </div>

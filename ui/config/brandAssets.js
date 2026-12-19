@@ -1,8 +1,66 @@
 export const CONTACT = {
   email: 'info@tusmaalinstitute.org',
-  phone: '+252 61 7090076',
+  phone: '+252 617 090076',
   phoneTel: 'tel:+252617090076',
 };
+
+export const SERVICES = [
+  {
+    slug: 'healthcare-consultancy',
+    path: '/services/healthcare-consultancy',
+    label: 'Healthcare Consultancy',
+    shortLabel: 'Healthcare Consultancy',
+    featured: true,
+    summary: 'Hospital management, patient safety, quality improvement, and healthcare growth support.',
+    items: [
+      'Hospital Management',
+      'Patient Safety',
+      'Patient Care & Experience',
+      'Customer Acquisition & Retention',
+      'Healthcare Marketing',
+      'Quality Improvement',
+    ],
+  },
+  {
+    slug: 'learning',
+    path: '/services/learning',
+    label: 'TUSMAAL Learning',
+    shortLabel: 'Learning',
+    summary: 'Professional training, short courses, leadership development, and career growth.',
+    items: [
+      'Professional Training',
+      'Short Courses & Certifications',
+      'Leadership & Management',
+      'Career Development',
+    ],
+  },
+  {
+    slug: 'talk-relief',
+    path: '/services/talk-relief',
+    label: 'TUSMAAL Talk Relief™',
+    shortLabel: 'Talk Relief™',
+    summary: 'Supportive listening, workplace well-being, emotional intelligence, and personal development.',
+    items: [
+      'Supportive Listening',
+      'Workplace Well-being',
+      'Emotional Intelligence',
+      'Personal Development',
+    ],
+  },
+  {
+    slug: 'events',
+    path: '/services/events',
+    label: 'TUSMAAL Events',
+    shortLabel: 'Events',
+    summary: 'Conferences, workshops, professional forums, recognition, and networking.',
+    items: [
+      'Conferences',
+      'Workshops & Seminars',
+      'Professional Forums',
+      'Recognition & Networking',
+    ],
+  },
+];
 
 const BASE = '/ResourcesPhotos';
 
@@ -26,10 +84,11 @@ export const BRAND = {
     'Empowering the next generation with practical digital skills, expert-led learning, and recognized certifications.',
 
   /** Homepage hero */
-  heroHeading: 'Learn Future-Ready Digital Skills',
-  heroHeadingAccent: 'Future-Ready Digital Skills',
+  heroHeading: 'Building People. Strengthening Institutions. Creating Impact.',
+  heroHeadingLines: ['Building People.', 'Strengthening Institutions.'],
+  heroHeadingAccent: 'Creating Impact.',
   heroDesc:
-    'Empowering the next generation with practical digital skills, expert-led learning, and recognized certifications.',
+    'Professional learning, healthcare consultancy, personal support and events: four connected services for individuals and institutions.',
   footerDesc:
     'Empowering the next generation with practical digital skills, expert-led learning, and recognized certifications.',
 
@@ -38,13 +97,13 @@ export const BRAND = {
     "Join Somalia's leading e-learning platform and learn from expert instructors through flexible online courses. Earn recognized certificates and gain practical skills that prepare you for the digital economy.",
 
   about: {
-    heroTitle: 'About TUSMAAL',
+    heroTitle: 'Who We Are',
     intro:
-      'TUSMAAL Institute waa madal xirfadeed oo isku xirta aqoonta, xirfadaha, cilmi-baarista, istaraatiijiyadda, tiknoolajiyadda iyo waxqabadka, si loo horumariyo shaqsiyaadka, xirfadlayaasha, ganacsiyada, hay\u2019adaha iyo bulshada.',
+      'TUSMAAL Institute is a professional learning, healthcare consultancy, personal support and events institution committed to building individual capabilities, strengthening organizations and creating sustainable impact. The Institute focuses on four strategic service areas that connect professional education, healthcare performance improvement, personal wellbeing and professional engagement.',
     vision:
-      'In TUSMAAL noqoto hay\u2019ad hormuud u ah aqoonta, horumarinta awoodda, cilmi-baarista, horumarinta hay\u2019adaha iyo hal-abuurka Soomaaliya iyo gobolka.',
+      'To become a leading professional development and healthcare consultancy institution in Somalia and the wider region.',
     mission:
-      'Inaan bixino waxbarasho, tababarro, cilmi-baaris, la-talin, daabacaado, munaasabado iyo xalal wax-ku-ool ah oo kor u qaada aqoonta, xirfadda iyo waxqabadka.',
+      'To empower people and strengthen institutions through practical learning, specialized healthcare consultancy, personal support and impactful professional events.',
     solutions: [
       { icon: 'users', title: 'Customer Follow-Up System' },
       { icon: 'heart', title: 'Patient Playbook' },
@@ -59,6 +118,12 @@ export const BRAND = {
       { icon: 'award', title: 'Excellence' },
       { icon: 'library', title: 'Continuous Learning' },
     ],
+    approach: [
+      { title: 'Listen first', text: 'We start with the people, the institution, and the result they need, then shape the work around that reality.' },
+      { title: 'Build practical capacity', text: 'Training, consultancy, and support are designed so teams can apply what they learn in daily operations.' },
+      { title: 'Protect quality', text: 'We work to clear standards, careful follow-through, and measurable improvement in care, learning, and leadership.' },
+      { title: 'Stay with the work', text: 'Our role continues through implementation, review, and the next step, so progress holds after the first engagement.' },
+    ],
   },
 
   photos: {
@@ -72,3 +137,12 @@ export const BRAND = {
     aboutTeam: asset('ChatGPT Image Aug 12, 2025, 02_21_07 PM (1).png'),
   },
 };
+
+export const ABOUT_NAV = [
+  { path: '/about#who-we-are', hash: 'who-we-are', shortLabel: 'Who We Are' },
+  { path: '/about#vision', hash: 'vision', shortLabel: 'Vision' },
+  { path: '/about#mission', hash: 'mission', shortLabel: 'Mission' },
+  { path: '/about#core-values', hash: 'core-values', shortLabel: 'Core Values' },
+  { path: '/about#leadership', hash: 'leadership', shortLabel: 'Leadership & Team' },
+  { path: '/about#approach', hash: 'approach', shortLabel: 'Our Approach' },
+];

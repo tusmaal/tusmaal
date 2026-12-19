@@ -1,6 +1,5 @@
 import { WHATSAPP_HREF } from '../../utils/whatsapp'
 import { CONTACT } from '../../config/brandAssets'
-import { Link } from 'react-router-dom'
 import { Navbar, Footer } from '../../components/layout/PublicLayout.jsx'
 import { useSEO } from '../../hooks/useSEO'
 import { ArrowRight, Mail, Phone, MapPin, Clock, MessageCircle, CheckCircle, Send } from 'lucide-react'
@@ -9,7 +8,7 @@ import PublicCta from '../../components/common/PublicCta.jsx'
 export default function Contact() {
   useSEO({
     title: 'Contact Us',
-    description: 'Get in touch with Tusmaal about courses, payments, and enrollment.',
+    description: 'Contact TUSMAAL Institute by email at info@tusmaalinstitute.org or phone +252 617 090076.',
     path: '/contact',
   })
   return (
@@ -25,17 +24,17 @@ export default function Contact() {
         <div className="pub-inner" style={{ padding: '0 5% 70px', position: 'relative', zIndex: 2 }}>
           <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
             <div className="section-tag" style={{ display: 'inline-flex', margin: '0 auto 18px' }}><Mail size={13}/> Contact Us</div>
-            <h1 className="hero-h1" style={{ marginBottom: 18 }}>Let's Talk About<br /><span className="hero-h1-teal">Your Learning Goals</span></h1>
+            <h1 className="hero-h1" style={{ marginBottom: 18 }}>Talk to<br /><span className="hero-h1-teal">TUSMAAL Institute</span></h1>
             <p className="hero-desc" style={{ margin: '0 auto 34px' }}>
-              Have a question about courses, payments, or enrollment? Our team is here to help you start learning quickly.
+              Reach us at {CONTACT.email} or {CONTACT.phone}. Our team is ready to help with consultancy, learning, events, and general inquiries.
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
               <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer" className="btn btn-secondary btn-lg">
                 WhatsApp Us <MessageCircle size={16} />
               </a>
-              <Link to="/courses" className="btn btn-ghost-white btn-lg">
-                Browse Courses <ArrowRight size={16} />
-              </Link>
+              <a href={`mailto:${CONTACT.email}`} className="btn btn-ghost-white btn-lg">
+                Email Us <ArrowRight size={16} />
+              </a>
             </div>
           </div>
         </div>

@@ -7,7 +7,7 @@ import { landingAPI, siteFaqAPI } from '../../services/api'
 import { useSEO } from '../../hooks/useSEO'
 import PublicCta from '../../components/common/PublicCta.jsx'
 import FaqAccordion from '../../components/common/FaqAccordion.jsx'
-import { BookOpen, Users, Award, ArrowRight, CheckCircle, Star, Globe, ChevronRight, Zap, Shield, Play, GraduationCap, HelpCircle, Laptop, Briefcase, Search, Smartphone, KeyRound, Lightbulb, MessageCircle, Calendar, Quote, Monitor } from 'lucide-react'
+import { BookOpen, Users, Award, ArrowRight, CheckCircle, Star, ChevronRight, Play, GraduationCap, HelpCircle, Laptop, Briefcase, Search, Smartphone, KeyRound, Lightbulb, MessageCircle, Calendar, Quote, Monitor, Shield, BadgeCheck } from 'lucide-react'
 import { CategoryIcon } from '../../config/categoryIcons'
 
 const HOME_FAQ_LIMIT = 5
@@ -52,7 +52,7 @@ function PubCourseCard({ course }) {
 
 export default function Home() {
   useSEO({
-    description: `${BRAND.positioning}. ${BRAND.promise}`,
+    description: BRAND.heroDesc,
     path: '/',
   })
   const [data, setData] = useState(null)
@@ -87,12 +87,13 @@ export default function Home() {
 
         <div className="hero-inner">
           <div>
-            <p className="hero-positioning">{BRAND.positioning}</p>
             <h1 className="hero-h1">
-              Learn{' '}
+              {BRAND.heroHeadingLines.map(line => (
+                <span key={line} className="hero-h1-line-block">{line}</span>
+              ))}
               <span className="hero-h1-teal">{BRAND.heroHeadingAccent}</span>
             </h1>
-            <p className="hero-desc">{BRAND.promise}</p>
+            <p className="hero-desc">{BRAND.heroDesc}</p>
             <div className="hero-btns">
               <Link to="/courses" className="btn btn-secondary btn-lg">
                 Explore Courses <ArrowRight size={18}/>
@@ -179,7 +180,13 @@ export default function Home() {
       <div className="home-body">
       {/* ── TRUST BAR ──────────────────────────────── */}
       <div className="home-trust-bar">
-          {[[<Shield size={16}/>, 'Trusted by 1,200+ students'],[<Globe size={16}/>, 'Courses in Somali language'],[<Zap size={16}/>, '6 months access after payment'],[<Award size={16}/>, 'Recognised certificates']].map(([icon, text]) => (
+          {[
+            [<BadgeCheck size={16}/>, 'Professionalism'],
+            [<Shield size={16}/>, 'Integrity'],
+            [<Lightbulb size={16}/>, 'Innovation'],
+            [<CheckCircle size={16}/>, 'Evidence-Based Practice'],
+            [<Users size={16}/>, 'Collaboration'],
+          ].map(([icon, text]) => (
             <div key={text} className="home-trust-item">
               <span className="home-trust-icon">{icon}</span>{text}
             </div>
