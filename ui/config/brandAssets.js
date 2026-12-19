@@ -131,8 +131,8 @@ export const BRAND = {
     study2: asset('photo-02.png'),
     study3: asset('photo-03.png'),
     study4: asset('photo-04.jpg'),
-    aboutHero: asset('photo-03.png'),
-    aboutMission: asset('photo-02.png'),
+    aboutHero: asset('about-who-we-are.jpg'),
+    aboutMission: asset('about-mission.svg'),
     aboutStory: asset('photo-01.png'),
     aboutTeam: asset('ChatGPT Image Aug 12, 2025, 02_21_07 PM (1).png'),
   },
@@ -180,11 +180,23 @@ export const PROJECTS = [
   },
 ];
 
+export const TEAM_MEMBERS = [
+  {
+    id: 'mohamed-hussein-nor',
+    full_name: 'Mr. Mohamed Hussein Nor',
+    role: 'Founder & President, TUSMAAL Institute',
+    title: 'Communications, Public Relations, Research & Institutional Development Professional',
+    bio: 'Mr. Mohamed Hussein Nor is a multidisciplinary professional specializing in strategic leadership, communications, public relations, research, and institutional development. He serves as Head of Marketing & Public Relations at Alami Specialist Hospital and Founder & President of TUSMAAL Institute. With a background in Agriculture and postgraduate studies in One Health, he is passionate about strengthening institutions, empowering people, and advancing sustainable development in Somalia.',
+    motto: 'Connecting Agriculture, Health, Research and Leadership for a Healthier Somalia.',
+    photo: asset('mohamed-hussein-nor.jpg'),
+  },
+];
+
 export const ABOUT_NAV = [
   { path: '/about#who-we-are', hash: 'who-we-are', shortLabel: 'Who We Are' },
   { path: '/about#vision', hash: 'vision', shortLabel: 'Vision' },
   { path: '/about#mission', hash: 'mission', shortLabel: 'Mission' },
   { path: '/about#core-values', hash: 'core-values', shortLabel: 'Core Values' },
-  { path: '/about#leadership', hash: 'leadership', shortLabel: 'Leadership & Team' },
+  { path: '/about/leadership', shortLabel: 'Leadership & Team' },
   { path: '/about#approach', hash: 'approach', shortLabel: 'Our Approach' },
 ];
