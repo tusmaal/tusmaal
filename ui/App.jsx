@@ -11,6 +11,7 @@ import Contact from './pages/public/Contact.jsx'
 import Services from './pages/public/Services.jsx'
 import ServiceDetail from './pages/public/ServiceDetail.jsx'
 import Projects from './pages/public/Projects.jsx'
+import ProjectDetail from './pages/public/ProjectDetail.jsx'
 import News from './pages/public/News.jsx'
 import Login from './pages/public/Login.jsx'
 import Register from './pages/public/Register.jsx'
@@ -86,6 +87,7 @@ export default function App() {
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/news" element={<News />} />
             <Route path="/alumni" element={<Alumni />} />
             <Route path="/contact" element={<Contact />} />

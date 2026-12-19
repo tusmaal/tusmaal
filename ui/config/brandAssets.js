@@ -138,6 +138,48 @@ export const BRAND = {
   },
 };
 
+export const PROJECTS = [
+  {
+    slug: 'digital-transformation-publications',
+    title: 'Digital Transformation & Publications',
+    category: 'Alami Specialist Hospital | Professional Achievements',
+    image: asset('photo-01.png'),
+    pdf: '/projects/digital-transformation-publications.pdf',
+    items: [
+      'Developed the hospital website structure and content framework.',
+      'Prepared two Annual Performance Report books.',
+      'Developed the Hospital Services & Price Catalogue.',
+      'Supported digital communication and online brand development.',
+    ],
+  },
+  {
+    slug: 'patient-experience-business-development',
+    title: 'Patient Experience & Business Development',
+    category: 'Alami Specialist Hospital | Professional Achievements',
+    image: asset('photo-02.png'),
+    pdf: '/projects/patient-experience-business-development.pdf',
+    items: [
+      'Developed patient follow-up and retention initiatives.',
+      'Supported Call Centre and Customer Care improvement.',
+      'Contributed to referral network development and patient engagement.',
+      'Designed discount card and institutional partnership initiatives.',
+    ],
+  },
+  {
+    slug: 'performance-management-reporting',
+    title: 'Performance Management & Reporting',
+    category: 'Alami Specialist Hospital | Professional Achievements',
+    image: asset('photo-03.png'),
+    pdf: '/projects/performance-management-reporting.pdf',
+    items: [
+      'Developed daily and periodic hospital performance reporting formats.',
+      'Prepared management reports and departmental performance summaries.',
+      'Supported doctor KPI frameworks and performance monitoring.',
+      'Contributed to patient registration, referral, and service utilization analysis.',
+    ],
+  },
+];
+
 export const ABOUT_NAV = [
   { path: '/about#who-we-are', hash: 'who-we-are', shortLabel: 'Who We Are' },
   { path: '/about#vision', hash: 'vision', shortLabel: 'Vision' },
