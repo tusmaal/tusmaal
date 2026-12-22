@@ -9,7 +9,7 @@ export default function BrandLogo({
   size = 'nav',
   iconOnly = false,
   className = '',
-  alt = 'Tusmaal',
+  alt = 'TUSMAAL Institute',
 }) {
   const src = iconOnly
     ? (variant === 'onLight' ? BRAND.logoIcon : BRAND.logoIconOnDark)

@@ -91,7 +91,7 @@ export const BRAND = {
   heroDesc:
     'Professional learning, healthcare consultancy, personal support and events: four connected services for individuals and institutions.',
   footerDesc:
-    'Empowering the next generation with practical digital skills, expert-led learning, and recognized certifications.',
+    'TUSMAAL Institute builds people, strengthens institutions and creates impact through professional learning, healthcare consultancy, personal support and events.',
 
   ctaTitle: 'Build Future-Ready Skills with Tusmaal',
   ctaDesc:

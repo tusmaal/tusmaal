@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
-import { BRAND } from '../config/brandAssets'
-
-const SITE = process.env.NEXT_PUBLIC_PLATFORM_NAME || 'Tusmaal'
-const BASE = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '')
-const DEFAULT_TITLE = `${SITE} — Online Courses`
-const DEFAULT_DESC = `${BRAND.positioning}. ${BRAND.promise}`
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  LOGO_URL,
+  SITE_NAME,
+  SITE_URL,
+} from '../config/seoPages'
 
 function upsertMeta(attr, key, content) {
   if (!content) return
@@ -29,23 +30,26 @@ function upsertCanonical(href) {
 
 /**
  * Sets per-page <title>, meta description, canonical and Open Graph/Twitter
- * mirrors. Works in this SPA because Googlebot renders JavaScript.
- * (Social scrapers that don't run JS fall back to the static tags in index.html.)
+ * mirrors after the SPA hydrates. The server already sends matching tags.
  */
 export function useSEO({ title, description, path } = {}) {
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE}` : DEFAULT_TITLE
-    const desc = description || DEFAULT_DESC
-    const url = path ? `${BASE}${path}` : `${BASE}/`
+    const fullTitle = title ? `${title} | ${SITE_NAME}` : DEFAULT_TITLE
+    const desc = description || DEFAULT_DESCRIPTION
+    const url = `${SITE_URL}${path && path !== '/' ? path : '/'}`
 
     document.title = fullTitle
     upsertMeta('name', 'description', desc)
     upsertCanonical(url)
 
+    upsertMeta('property', 'og:site_name', SITE_NAME)
     upsertMeta('property', 'og:title', fullTitle)
     upsertMeta('property', 'og:description', desc)
     upsertMeta('property', 'og:url', url)
+    upsertMeta('property', 'og:image', LOGO_URL)
+    upsertMeta('name', 'twitter:card', 'summary')
     upsertMeta('name', 'twitter:title', fullTitle)
     upsertMeta('name', 'twitter:description', desc)
+    upsertMeta('name', 'twitter:image', LOGO_URL)
   }, [title, description, path])
 }

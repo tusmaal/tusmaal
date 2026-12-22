@@ -52,7 +52,8 @@ function PubCourseCard({ course }) {
 
 export default function Home() {
   useSEO({
-    description: BRAND.heroDesc,
+    description:
+      'TUSMAAL Institute in Mogadishu offers professional learning, healthcare consultancy, personal support and events for individuals and institutions.',
     path: '/',
   })
   const [data, setData] = useState(null)

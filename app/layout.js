@@ -1,14 +1,69 @@
 import '../ui/index.css';
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  LOGO_URL,
+  SITE_NAME,
+  SITE_URL,
+  organizationJsonLd,
+} from '../ui/config/seoPages';
 
 export const metadata = {
-  title: 'Tusmaal — Online Courses',
-  description: 'Tusmaal e-learning. Practical courses, live classes, quizzes, and certificates.',
-  applicationName: 'Tusmaal',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  keywords: [
+    'TUSMAAL Institute',
+    'Tusmaal Institute',
+    'Tusmaal',
+    'Mogadishu',
+    'professional learning',
+    'healthcare consultancy',
+  ],
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: LOGO_URL,
+        width: 512,
+        height: 512,
+        alt: SITE_NAME,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [LOGO_URL],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   manifest: '/manifest.json',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
+      { url: '/ResourcesPhotos/tusmaal-favicon-48.png', type: 'image/png', sizes: '48x48' },
       { url: '/ResourcesPhotos/tusmaal-favicon-32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/ResourcesPhotos/tusmaal-icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/ResourcesPhotos/tusmaal-icon-512.png', type: 'image/png', sizes: '512x512' },
     ],
     apple: '/ResourcesPhotos/tusmaal-apple-touch.png',
   },
@@ -25,8 +80,21 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+        />
       </head>
-      <body>{children}</body>
+      <body>
+        <noscript>
+          <h1>{SITE_NAME}</h1>
+          <p>{DEFAULT_DESCRIPTION}</p>
+          <p>
+            <a href={SITE_URL}>{SITE_URL}</a>
+          </p>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

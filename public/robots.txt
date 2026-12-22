@@ -7,4 +7,5 @@ Disallow: /admin
 Disallow: /teacher
 Disallow: /student
 
-Sitemap: https://www.aqoonjire.com/sitemap.xml
+Sitemap: https://www.tusmaalinstitute.org/sitemap.xml
+Host: https://www.tusmaalinstitute.org
