@@ -135,6 +135,11 @@ export const BRAND = {
     aboutMission: asset('about-mission.svg'),
     aboutStory: asset('photo-01.png'),
     aboutTeam: asset('ChatGPT Image Aug 12, 2025, 02_21_07 PM (1).png'),
+    presidentMessagePoster: asset('president-message-poster.jpg'),
+  },
+  presidentMessage: {
+    title: 'Message from the President',
+    video: '/videos/message-from-the-president.mp4',
   },
 };
 

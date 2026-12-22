@@ -2,7 +2,7 @@ import { WHATSAPP_HREF } from '../../utils/whatsapp'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Navbar, Footer } from '../../components/layout/PublicLayout.jsx'
-import { BRAND } from '../../config/brandAssets'
+import { BRAND, TEAM_MEMBERS } from '../../config/brandAssets'
 import { landingAPI, siteFaqAPI } from '../../services/api'
 import { useSEO } from '../../hooks/useSEO'
 import PublicCta from '../../components/common/PublicCta.jsx'
@@ -67,6 +67,7 @@ export default function Home() {
   const featured = data?.featured_courses || []
   const categories = data?.categories || []
   const teachers = data?.featured_teachers || []
+  const president = TEAM_MEMBERS[0]
 
   const mockCourses = [
     { id:1, title:'Complete Web Development Bootcamp', slug:'web-dev', category:'IT', teacher_name:'Ahmed Hassan', total_students:312, total_lessons:48, price:75, level:'beginner' },
@@ -192,6 +193,44 @@ export default function Home() {
             </div>
           ))}
       </div>
+
+      {/* ── PRESIDENT MESSAGE ──────────────────────── */}
+      {president && (
+        <section className="pub-section home-message" id="message-from-the-president">
+          <div className="pub-inner home-message-grid">
+            <div className="home-message-copy">
+              <div className="section-tag"><Play size={13}/> Leadership</div>
+              <h2 className="section-h">{BRAND.presidentMessage.title}</h2>
+              <p className="section-sub">
+                Hear from {president.full_name} on the purpose of TUSMAAL Institute and the work of building people, strengthening institutions, and creating impact.
+              </p>
+              <div className="home-message-person">
+                <div className="home-message-name">{president.full_name}</div>
+                <div className="home-message-role">{president.role}</div>
+              </div>
+              {president.motto && (
+                <p className="home-message-motto">“{president.motto}”</p>
+              )}
+              <Link to="/about/leadership" className="btn btn-outline-teal">
+                Meet the Leadership <ChevronRight size={14}/>
+              </Link>
+            </div>
+            <div className="home-message-stage">
+              <div className="home-message-player">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster={BRAND.photos.presidentMessagePoster}
+                  aria-label={`${BRAND.presidentMessage.title} by ${president.full_name}`}
+                >
+                  <source src={BRAND.presidentMessage.video} type="video/mp4"/>
+                </video>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── CATEGORIES ─────────────────────────────── */}
       <section className="pub-section">
