@@ -5,6 +5,13 @@ export const metadata = {
   description: 'Tusmaal e-learning. Practical courses, live classes, quizzes, and certificates.',
   applicationName: 'Tusmaal',
   manifest: '/manifest.json',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/ResourcesPhotos/tusmaal-favicon-32.png', type: 'image/png', sizes: '32x32' },
+    ],
+    apple: '/ResourcesPhotos/tusmaal-apple-touch.png',
+  },
 };
 
 export const viewport = {
@@ -18,7 +25,6 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="icon" href="/ResourcesPhotos/tusmaal.png" type="image/png" />
       </head>
       <body>{children}</body>
     </html>

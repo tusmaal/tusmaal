@@ -11,7 +11,9 @@ export default function BrandLogo({
   className = '',
   alt = 'Tusmaal',
 }) {
-  const src = variant === 'onLight' ? BRAND.logoOnLight : BRAND.logoOnDark;
+  const src = iconOnly
+    ? (variant === 'onLight' ? BRAND.logoIcon : BRAND.logoIconOnDark)
+    : (variant === 'onLight' ? BRAND.logoOnLight : BRAND.logoOnDark);
   const sizeClass = iconOnly ? 'brand-logo--icon' : `brand-logo--${size}`;
 
   return (

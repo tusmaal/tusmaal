@@ -70,8 +70,9 @@ export const BRAND = {
   logo: asset('tusmaal.png'),
   logoOnDark: asset('tusmaal-ondark.png'),
   logoOnLight: asset('tusmaal.png'),
-  logoIcon: asset('tusmaal.png'),
-  favicon: asset('tusmaal.png'),
+  logoIcon: asset('tusmaal-icon.png'),
+  logoIconOnDark: asset('tusmaal-icon-ondark.png'),
+  favicon: asset('tusmaal-favicon-32.png'),
 
   /** Brand positioning — who we are in the market */
   positioning: "Somalia's Leading E-Learning Platform",
@@ -135,11 +136,11 @@ export const BRAND = {
     aboutMission: asset('about-mission.svg'),
     aboutStory: asset('photo-01.png'),
     aboutTeam: asset('ChatGPT Image Aug 12, 2025, 02_21_07 PM (1).png'),
-    presidentMessagePoster: asset('president-message-poster.jpg'),
+    presidentMessagePoster: `${asset('president-message-poster.jpg')}?v=founder-v5`,
   },
   presidentMessage: {
     title: 'Message from the President',
-    video: '/videos/message-from-the-president.mp4',
+    video: '/videos/message-from-the-president.mp4?v=founder-v5',
   },
 };
 

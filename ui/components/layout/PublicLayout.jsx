@@ -76,8 +76,13 @@ export function Navbar() {
         }}
       >
         <div className="pub-nav-inner">
-          <Link to="/" className="pub-logo">
-            <BrandLogo variant={lightNav ? 'onLight' : 'onDark'} size="nav" />
+          <Link to="/" className="pub-logo" aria-label="TUSMAAL Institute home">
+            <span className="pub-logo-full">
+              <BrandLogo variant={lightNav ? 'onLight' : 'onDark'} size="nav" />
+            </span>
+            <span className="pub-logo-icon">
+              <BrandLogo variant={lightNav ? 'onLight' : 'onDark'} iconOnly />
+            </span>
           </Link>
 
           <div className="pub-nav-links" style={{ display: 'flex' }}>

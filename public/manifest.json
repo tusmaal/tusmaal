@@ -4,12 +4,12 @@
   "description": "Somalia's Leading E-Learning Platform. Empowering the next generation with practical digital skills, expert-led learning, and recognized certifications.",
   "icons": [
     {
-      "src": "/ResourcesPhotos/tusmaal.png",
+      "src": "/ResourcesPhotos/tusmaal-icon-192.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "/ResourcesPhotos/tusmaal.png",
+      "src": "/ResourcesPhotos/tusmaal-icon-512.png",
       "type": "image/png",
       "sizes": "512x512"
     }
