@@ -20,6 +20,7 @@ export const SERVICES = [
       'Healthcare Marketing',
       'Quality Improvement',
     ],
+    video: '/videos/ceo-hospital-management.mp4',
   },
   {
     slug: 'learning',

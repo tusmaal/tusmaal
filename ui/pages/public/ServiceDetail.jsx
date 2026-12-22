@@ -55,6 +55,33 @@ export default function ServiceDetail() {
         </div>
       </section>
 
+      {service.video && (
+        <section className="pub-section pub-section-alt service-video" id="hospital-management">
+          <div className="pub-inner">
+            <article className="service-video-card">
+              <div className="service-video-player">
+                <video controls playsInline preload="metadata" controlsList="nodownload" aria-label={`${service.label} video`}>
+                  <source src={service.video} type="video/mp4" />
+                </video>
+              </div>
+              <div className="service-video-copy">
+                <div className="section-tag">Primary service</div>
+                <h2 className="section-h">{service.label}</h2>
+                <p>
+                  TUSMAAL Institute helps hospitals and health teams strengthen daily operations, patient experience, and growth.
+                </p>
+                <p>{service.summary}</p>
+                <ul>
+                  {service.items.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+      )}
+
       <PublicCta />
       <Footer />
     </div>

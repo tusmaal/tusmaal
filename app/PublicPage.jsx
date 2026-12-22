@@ -98,6 +98,12 @@ function pageBody(path) {
             <li key={item}>{item}</li>
           ))}
         </ul>
+        {service.video && (
+          <section>
+            <h2>{service.label}</h2>
+            <p>TUSMAAL Institute helps hospitals and health teams strengthen daily operations, patient experience, and growth.</p>
+          </section>
+        )}
       </>
     )
   }

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
@@ -34,7 +34,18 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState(null)
   const [mobileMenu, setMobileMenu] = useState(null)
+  const closeMenuTimer = useRef(null)
   const location = useLocation()
+
+  const showMenu = (to) => {
+    if (closeMenuTimer.current) clearTimeout(closeMenuTimer.current)
+    setOpenMenu(to)
+  }
+
+  const hideMenu = () => {
+    if (closeMenuTimer.current) clearTimeout(closeMenuTimer.current)
+    closeMenuTimer.current = setTimeout(() => setOpenMenu(null), 180)
+  }
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 50)
@@ -47,6 +58,10 @@ export function Navbar() {
     setOpenMenu(null)
     setMobileMenu(null)
   }, [location.pathname, location.hash])
+
+  useEffect(() => () => {
+    if (closeMenuTimer.current) clearTimeout(closeMenuTimer.current)
+  }, [])
 
   const isHome = location.pathname === '/'
   const dashPath = user ? `/${user.role}` : '/login'
@@ -91,15 +106,15 @@ export function Navbar() {
                 <div
                   key={l.to}
                   className={`pub-nav-item${openMenu === l.to ? ' open' : ''}`}
-                  onMouseEnter={() => setOpenMenu(l.to)}
-                  onMouseLeave={() => setOpenMenu(null)}
+                  onMouseEnter={() => showMenu(l.to)}
+                  onMouseLeave={hideMenu}
                 >
                   <Link
                     to={l.to}
                     className={`pub-nav-link pub-nav-link--menu${isActivePath(location.pathname, l.to) ? ' active' : ''}`}
                     aria-expanded={openMenu === l.to}
                     aria-haspopup="true"
-                    onFocus={() => setOpenMenu(l.to)}
+                    onFocus={() => showMenu(l.to)}
                   >
                     {l.label} <ChevronDown size={14} />
                   </Link>
