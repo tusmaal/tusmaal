@@ -1,12 +1,16 @@
 import ClientApp from '../client';
+import PublicPage from '../PublicPage';
 import { fullTitle, seoForPath } from '../../ui/config/seoPages';
 
 export const dynamic = 'force-dynamic';
 
+function pathFromParams(params) {
+  const slug = params?.slug;
+  return Array.isArray(slug) && slug.length ? `/${slug.join('/')}` : '/';
+}
+
 export async function generateMetadata({ params }) {
-  const resolved = await params;
-  const slug = resolved?.slug;
-  const path = Array.isArray(slug) && slug.length ? `/${slug.join('/')}` : '/';
+  const path = pathFromParams(await params);
   const page = seoForPath(path);
   const title = fullTitle(page);
 
@@ -29,6 +33,11 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function Page() {
-  return <ClientApp />;
+export default async function Page({ params }) {
+  const path = pathFromParams(await params);
+  return (
+    <ClientApp>
+      <PublicPage path={path} />
+    </ClientApp>
+  );
 }

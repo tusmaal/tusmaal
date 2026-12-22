@@ -287,6 +287,16 @@ tr:hover td{background:var(--bg-glass)}
 .empty-state h3{font-size:18px;margin-bottom:8px;color:var(--text)}
 .spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--brand-secondary);border-radius:50%;animation:spin 0.7s linear infinite}
 .loading-screen{display:flex;align-items:center;justify-content:center;min-height:300px;flex-direction:column;gap:16px}
+.seo-shell{min-height:100vh;background:#15184b;color:#fff;padding:28px 6% 48px;font-family:Outfit,Segoe UI,Roboto,Arial,sans-serif}
+.seo-shell a{color:#fff}
+.seo-shell-brand{display:inline-block;font-size:22px;font-weight:700;text-decoration:none;margin-bottom:16px}
+.seo-shell nav{display:flex;flex-wrap:wrap;gap:14px 18px;margin-bottom:36px}
+.seo-shell nav a{text-decoration:none;opacity:.92}
+.seo-shell h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 12px}
+.seo-shell h2{font-size:22px;margin:28px 0 10px}
+.seo-shell p,.seo-shell li{font-size:16px;line-height:1.6;max-width:760px}
+.seo-shell-lead{color:#ffc107;font-weight:600}
+.seo-shell ul{padding-left:18px}
 .grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:20px}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:24px}
 .grid-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}

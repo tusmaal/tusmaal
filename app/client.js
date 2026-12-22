@@ -1,16 +1,20 @@
 'use client';
 
-import dynamic from 'next/dynamic';
+import { useEffect, useState } from 'react';
 
-const App = dynamic(() => import('../ui/App'), {
-  ssr: false,
-  loading: () => (
-    <div className="loading-screen">
-      <div className="spinner" />
-    </div>
-  ),
-});
+export default function ClientApp({ children }) {
+  const [View, setView] = useState(null);
 
-export default function ClientApp() {
-  return <App />;
+  useEffect(() => {
+    let active = true;
+    import('../ui/App').then((mod) => {
+      if (active) setView(() => mod.default);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!View) return children;
+  return <View />;
 }

@@ -2,7 +2,7 @@ import { PROJECTS, SERVICES } from './brandAssets'
 
 export const SITE_URL = 'https://www.tusmaalinstitute.org'
 export const SITE_NAME = 'TUSMAAL Institute'
-export const DEFAULT_TITLE = 'TUSMAAL Institute | Learning, Consultancy and Events'
+export const DEFAULT_TITLE = 'TUSMAAL Institute'
 export const DEFAULT_DESCRIPTION =
   'TUSMAAL Institute in Mogadishu offers professional learning, healthcare consultancy, personal support and events for individuals and institutions.'
 export const LOGO_URL = `${SITE_URL}/ResourcesPhotos/tusmaal-icon-512.png`

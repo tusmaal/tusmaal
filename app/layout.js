@@ -80,6 +80,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <meta property="og:site_name" content={SITE_NAME} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
@@ -87,10 +88,14 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <noscript>
-          <h1>{SITE_NAME}</h1>
-          <p>{DEFAULT_DESCRIPTION}</p>
           <p>
-            <a href={SITE_URL}>{SITE_URL}</a>
+            <a href="/about">About Us</a>
+            {' · '}
+            <a href="/services">Our Services</a>
+            {' · '}
+            <a href="/projects">Our Projects</a>
+            {' · '}
+            <a href="/contact">Contact Us</a>
           </p>
         </noscript>
         {children}
